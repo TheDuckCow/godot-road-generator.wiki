@@ -1,4 +1,11 @@
-Use this page to quickly get started with using the Godot Road Generator adodn.
+Use this page to quickly get started with using the Godot Road Generator adodn. 
+
+## Speed run
+
+This gif shows a speed run of steps 3 through 6
+
+![demo road gen](https://user-images.githubusercontent.com/2958461/227853559-1b6cbdfa-d1a8-463b-9acb-02f5f1563f63.gif)
+
 
 ## Step 1: Download and add to project
 
