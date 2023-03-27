@@ -1,0 +1,1 @@
+Currently this addon only supports Godot 3.x, but the v1.0 of this addon will be migrated to Godot 4.0. See [here for details](https://github.com/TheDuckCow/godot-road-generator/issues/82).
