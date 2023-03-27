@@ -4,7 +4,7 @@ This wiki is currently made for the Godot 3.x version of the plugin, but the pro
 
 ## Get started using the page below:
 
-Want to just in? Check out the [Getting Started page](https://github.com/TheDuckCow/godot-road-generator/wiki/Getting-started).
+Want to just in? Check out the [Getting Started page](https://github.com/TheDuckCow/godot-road-generator/wiki/A-getting-started-tutorial).
 
 ## Live Demos
 
