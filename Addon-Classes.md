@@ -19,6 +19,8 @@ See the `roadpoint.md` file for more details about all functionality and setting
 
 This is the actual mesh geometry that is generated between two RoadPoints. It is responsible for interpolating any differences in settings between RoadPoints, such as going from wider to narrower lane widths. Under the hood, a curve object is created to define the way the geometry is added.
 
+This node is not actually exposed to users, and should be treated as an internal mechanism only which holds the responsibility of generating the mesh for itself. It will not appear in the editor outliner as a node, though it is added to the scene.
+
 ## [RoadLane](https://github.com/TheDuckCow/godot-road-generator/wiki/Class:-RoadLane)
 
 A Road can contain one or more lanes. For convenience of AI path following, LaneSegments are optionally generated after a road has been created, an extension of the 3D Path node type.
