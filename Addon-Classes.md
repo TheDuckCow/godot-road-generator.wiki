@@ -13,8 +13,6 @@ This is the parent and controller of the road generation. When added to the scen
 
 Think of this like a slice through a roadway. It defines the characteristics of the road at this point, including: the number of lanes, the direction of each lane, the texture UVs assigned to these lanes, lane width, and more.
 
-See the `roadpoint.md` file for more details about all functionality and settings.
-
 ## RoadSegment
 
 This is the actual mesh geometry that is generated between two RoadPoints. It is responsible for interpolating any differences in settings between RoadPoints, such as going from wider to narrower lane widths. Under the hood, a curve object is created to define the way the geometry is added.
@@ -25,4 +23,4 @@ This node is not actually exposed to users, and should be treated as an internal
 
 A Road can contain one or more lanes. For convenience of AI path following, LaneSegments are optionally generated after a road has been created, an extension of the 3D Path node type.
 
-RoadLane's are not created by default, and are not required (be aware of a current issue where they may not generated to stick to very curvy roads, see: https://github.com/TheDuckCow/godot-road-generator/issues/46). See the `roadnetwork.md` page for details.
+RoadLane's are not created by default, and are not required (be aware of a current issue where they may not generated to stick to very curvy roads, see: https://github.com/TheDuckCow/godot-road-generator/issues/46).
