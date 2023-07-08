@@ -45,8 +45,11 @@ If you are defining your own custom prefab scenes where you've manually created 
 The easiest way to see what valid tags you should use is to make a single road segment which has the same configuration of lanes (number of forward and backwards), and then inspect the auto assigned tag names.
 
 In the example below:
-- lane_next_tag = "R3", this means this is the third **reverse** lane from the center. R0 would be a "fast" or inner lane. If this were a forward lane, it would be F3 instead (which again, would be a lane on the outside edge).
+- lane_next_tag = "R3", this means this is the third **reverse** lane from the center. R0 would be a "fast" or inner lane.
+    - If this were a forward lane, it would be F3 instead (which again, would be a lane on the outside edge).
 - lane_prior_tag = "R0a", this means this was a transition lane where the prior road point has fewer lanes that the next one. Thus, the beginning of this lane has to connect to a further inner lane. We tag this as R0a to indicate the start of this lane should match the position of the R0 lane, but we add "a" so that the name is distinct and won't get picked up by the prior RoadPoint and accidentally mark this added lane as the default "next" lane.
+    - If this were a scenario where a lane was being removed instead of added, then the append text would be R0r instead.
 
 <img width="997" alt="identify tag names" src="https://github.com/TheDuckCow/godot-road-generator/assets/2958461/e5a4dcd2-43d8-4304-96cc-899a387e54cc">
 
+Notice how the generated node names for the RoadLanes in the above screenshot are actually defined after the tag names (p for prior followed by n for next). This is just for convenience, and since siblings must be unique, is not a naming convention you can fully rely on. But, this can make it quick to note down which tag names you need to apply in order for your own custom-added RoadLanes.
