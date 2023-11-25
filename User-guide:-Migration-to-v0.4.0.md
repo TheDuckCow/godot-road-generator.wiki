@@ -4,15 +4,18 @@ This page provides an overview of what to expect when migrating from v0.3.4 to v
 
 1. Download the latest version of the plugin from the [releases page](https://github.com/TheDuckCow/godot-road-generator/releases/).
 1. Open the folder of your current Road Generator plugin in your project
-1. Close Godot
 1. Delete the current plugin folder entirely
 1. Copy over the new folder you just downloaded, final path should be the same as before: `/addons/road-generator/`
-1. Re-open Godot and open your project. *You will face some warnings of broken dependencies*
-1. Click on "Fix dependencies" button. This will auto resolve all but one: RoadNetwork (which was renamed to RoadContainer)
-1. Click on the folder icon to the right of each remaining broken link:
-  - "road-generator/road_network.gd" -> "road-generator/nodes/road_container.gd"
-  - "road-generator/lane_segment.gd -> "road-generator/nodes/road_lane.gd" (if you don't see this, no fret: you just haven't used AI lanes in your project so-far)
-1. Re-enable the plugin from Project > Project Settings > Plugins: Road Generator
+1. Reload the current project from the Project menu. *You will face some warnings of broken dependencies*
+1. Click the "Fix dependencies" button. This will auto resolve all but one: RoadNetwork (which was renamed to RoadContainer)
+1. Click on the folder icon to the right of the broken link: "road-generator/road_network.gd" -> "road-generator/nodes/road_container.gd"
+1. Re-enable the plugin from Project > Project Settings > Plugins: Road Generator (if necessary)
+1. Reload the current project again to ensure all new code is loaded (this one is more for good measure).
+1. For each scene that you were using the Road Generator:
+    1. Add a new RoadManager node (it can be anywhere in the scene hierarchy)
+    1. Move all RoadContainers as children or grandchildren of this manager node. 
+    1. If you are using prefab roads in separate scenes saved to disk, be sure to set the RoadContainer node as the root node of the saved scene, otherwise configuration warnings will show. When instancing these scenes, you should still place them as children or grandchildren of the RoadManager
+    1. (Optional) Delete the old `Points` and `Segments` nodes that were previously auto-created and not longer utilized, though there is no harm in leaving them in-place.
 
 
 # Why is this update not backwards compatible?
