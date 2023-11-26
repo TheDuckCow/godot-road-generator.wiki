@@ -1,15 +1,14 @@
 Use this page to quickly get started with using the Godot Road Generator adodn. 
 
-## Speed run
+## Video demonstration
 
-This gif shows a speed run of steps 3 through 6
-
-![demo road gen](https://user-images.githubusercontent.com/2958461/227853559-1b6cbdfa-d1a8-463b-9acb-02f5f1563f63.gif)
 
 
 ## Step 1: Download and add to project
 
-Download the latest release (main may be unstable). Then, copy the `addons/road-generator` folder into your project. If you have any other addons installed, then your current addons folder will already exist.
+Download the latest release (dev may be unstable, main should match the latest release). Then, copy the `addons/road-generator` folder into your project. If you have any other addons installed, then your current addons folder will already exist.
+
+The plugin is also available on in the Godot Asset Library, though updates take a little longer to reach there.
 
 ## Step 2: Enable the plugin
 
@@ -18,61 +17,54 @@ Download the latest release (main may be unstable). Then, copy the `addons/road-
 1. Enable the road-generator plugin
 
 
-## Step 3: Add a RoadNetwork
+## Step 3: Add a RoadManager
 
 1. In any 3D scene, open the add child node menu
-1. Search for RoadNetwork
-1. Add the node (it may appear twice, either one is fine)
+1. Search for "RoadManager"
+1. Add the node into your scene, in any spot
 
-You will now have a RoadNetwork in your scene, with an automatically set up Points and Segments set of nodes. We recommend you keep the default hierarchy under the RoadNetwork.
+This node is responsible of keeping track of all the roads in the scene, and for propagating down settings such as mesh density. See RoadManager documentation for more details
 
-The structure should look like:
+## Step 4: Add a RoadContainer
+
+Before you can start creating roads, you need a "RoadContainer." You can do this in a few ways
+Using the toolbar:
+
+- Using add mode
+    1. Make sure the RoadManager is selected, so the Roads toolbar is visible
+    1. Enter the "Add Mode" by clicking the green + icon (similar to when working with built in 3d Paths)
+    1. Now click anywhere in the scene, a RoadContaier will be automatically place in the same spot as the manager.
+- Using the 3d viewport toolbar's Roads dropdown: Add RoadContainer
+- Using the general built-in Add Node button, and searching for RoadContainer. If creating the road manually this way, just be sure it is placed as a child of the RoadManager, and not the child of another RoadContainer or any other Road-node
+
+Be aware that a RoadContainer is a spatial, so you can rotate or translate the entire RoadContainer as one chunk. You are no recommended to scale RoadContainers or their children. Use the "RoadWidth" property if you want to change the physical size of Roads.
+
+## Step 5: Add your first RoadPoints
+
+This is most easily done by using Add Mode mentioned in the step above. Make sure the RoadContainer created is selected, and then start clicking anywhere in your scene to start placing RoadPoints. Go onto the next step once you've added two RoadPoints.
+
+Be aware that whilst in Add Mode, the placement of new RoadPoints takes precedent over 3D transform gizmos. If you want to adjust the position of any RoadPoint after placement, go back to Select mode (blue cursor).
+
+Instead of using add mode, you can use the preset "2x2 road" from the Road dropdown menu in the 3D toolbar, or with one of the "Edge" roadpoints selected, use the Inspector panel to "+ Prior/Next RoadPoint".
+
+You should now have the following setup (note: you could also have the RoadManager as the scene root if you wanted):
 
 ```
-- RoadNetwork (Spatial, road_network.gd)
-  - points (Spatial, no script)
-  - segments (Spatial, no script)
+- [scene root or other parent nodes]
+  - RoadManager (RoadManager, road_manager.gd)
+    - Road001 (RoadContainer, road_container.gd)
+      - RP_001 (RoadPoint, road_point.gd)
+      - RP_002 (RoadPoint, road_point.gd)
 ```
 
-## Step 4: Add a road
 
-You could manually add two RoadPoints as a child of the segments node, but the
-easier way is the following:
+## Step 6: Change the number of lanes
 
-1. Select the RoadNetwork
-1. Click on the "Create" menu that now appears in the 3D view (similar to where you would change your curve editor tools if you had a path selected)
-1. Click create 2x2 road (or any others that appear in the future)
+After selecting one of the RoadPoints, use the panel in the Inspector to change the number of lanes by pressing "+" or "-" on one side of the road or the other. If you go back to Select mode, you can also adjust the number of lanes using the blue gimzo in the 3D viewport.
 
-You should now have the following setup:
-```
-- RoadNetwork (Spatial, road_network.gd)
-  - points (Spatial, no script)
-    - RP_001 (RoadPoint)
-    - RP_002 (RoadPoint)
-  - segments (Spatial, no script)
-    - (nothing visible in editor, but under the hood there is one RoadSegment)
-```
-
-## Step 5: Change the number of lanes
-
-After selecting one of the RoadPoints, use the panel in the Inspector or the 3D viewport widgets to change the number of lanes. You can also change the lane width. All settings on a single RoadPoint are specific to itself, and will be interpolated between two RoadPoints.
+All RoadPoint settings on a single RoadPoint are specific to itself, and will be interpolated between two RoadPoints. This includes properties like road width and shoulder size. See the RoadPoint documentation for more information.
 
 In the future, we will have bulk tools making it easier to change the lane counts of multiple (or all) RoadPoints at once, but for now you have to modify them one by one.
-
-## Step 6: Add another RoadPoint
-
-Again you could do this manually, but requires you to manually edit nodepaths of each RoadPoint to appropriate point to the right position. Better to use the Inspector panel:
-
-1. Select the first or last RoadPoint in a continuous road. How to get the last RoadPoint in a road?
-    - Easiest: Click the "Select Next/Prior RoadPoint" to quickly traverse
-    - Navigate in your 3D view to put the end of the road in frame, then left click on the blue square area
-    - Or just simply select the right RoadPoint in the Scene hierarchy view
-1. In the inspector panel, click the button that now says"+ Next RoadPoint" (instead of "Select Next RoadPoint")
-1. The new RoadPoint will be added and immediately selected
-    - This RoadPoint will have the same configurations (lanes, shoulder size, handle size) as the previously selected RoadPoint that it is now connected to.
-    - In the future, we will create additional methods to quickly "draw" roads by point and click
-1. Move this RoadPoint around. It's a Spatial node, making it easy to use all the different built in tools for that. This means you can also use the Transform panel in the Inspector window to set very fine tuned placement if needed.
-1. Add more RoadPoints to your heart's desire!
 
 
 ## Step 7: Create a closed loop
@@ -80,12 +72,61 @@ Again you could do this manually, but requires you to manually edit nodepaths of
 Let's say you want to have a closed loop track for your road, with no intersections or anything like that. 
 
 1. Create and place all the RoadPoints necessary, such that you are left with a gap for just one more RoadSegment
-1. Select either this first or last RoadPoint. Make a mental note of the name of this node
-1. Select the *other* ending RoadPoint node.
-1. In the inspector panel, click on the `Prior Point Init` or `Next Point Init` (whichever isn't yet populated)
-1. In the popup, select the node you identified from step 2, and hit confirm
-1. Technically optional, but "is probably safer": Do the reverse, so that the node identified in step 2 also points to the next node
+1. Select either this first RoadPoint of this gap.
+1. With the Add Mode enabled, hover over the other RoadPoint. You should see a blue hinting line appear (if necessary, nudge your mouse over the road mesh coming out the other side this other RoadPoint)
+1. On click, this will connect the RoadPoints together
 
-## Step 8: Connect two different RoadNetworks
+This connection tool in Add Mode also works to disconnect RoadPoints already connected to the currently selected RoadPoint. This is not to be confused with the Delete Mode, which is another mode used to dissolve a RoadPoint and connect its two neighbors together.
 
-Have multiple scenes with their own RoadNetworks? Or need Roads with two different materials? You can functionally follow the same instructions as outlined in Step 7. Note: There might be some race condition as to which network will be the one responsible for generating the RoadSegment between the RoadPoints from the different networks, so be mindful of that.
+## Step 8: Connect two different RoadContainers
+
+A RoadPoint should only ever directly connect to another RoadPoint who is a child of the same RoadContainer. This is because RoadContainers could actually come from different saved scenes, for modularity and reuse.
+
+Instead, the plugin uses other methods and mechanisms to create connections between two different RoadContainers. 
+
+1. Press control-z or use the disconnection tool (in Add Mode) so that this road has 1+ open connection
+1. Select your current RoadContainer
+1. In the hierarchy viewer, right click and duplicate the whole RoadContainer
+1. Using the native 3D gizmo or transform panel, move/rotate this RoadContainer to the side a bit so it's not overlapping
+    - Make sure to changed back to Select mode, in case you had Add mode on before. Otherwise, new clicks will just add new RoadPoints instead of transforming anything.
+1. With the blue Select tool enabled, click on one of the open RoadPoints on either RoadContainer
+1. Switch to Add Mode (green +), and hover your mouse over an open connection on the other RoadContainer
+1. Left click to confirm the connection. This will:
+   - Add a new RoadPoint on the currently selected RoadContainer (and thus the gap will be bridged using the material and density specified by the selected RoadContainer), but at the exact position and orientation of the RoadPoint on the other container.
+   - The export variable arrays of both RoadContainers have now been established to "point to each other" to those specific RoadPoints
+
+## Step 9: Move/adjust connected RoadContainers
+
+Please be aware that there are some current limitations around connections between RoadContainers:
+- The connection between two RoadPoints is entirely virtual; you can still move one container or the other and their respective points freely, causing the connected RoadPoints to no longer overlap.
+    - The plugin will at least warn you, though, when two edge-connected RoadPoints no longer overlap.
+    - This warning will appear on the RoadContainer, and generally can be resolved by pressing Refresh Road with that Container selected.
+- RoadLanes (for AI) do not update their "next/prior lane" references between RoadContainers
+- Changes in one RoadPoint edge will not reflect on the other (e.g. if you reduce the number of lanes), and would result in a mismatched connection
+    - See the example below on how to deal with this in practice, for now
+
+These are all things which will be improved over time. But in the meantime, consider the following example to follow:
+
+*Scene hierarchy*
+```
+- RoadManager
+  - ContainerA
+    - RP_1 # which is connected to RP_A of ContainerB
+    - ...
+  - ContainerB
+    - RP_A # which is connected to RP_1 of ContainerA
+    - RP_B # connected to RP_A in this container
+    - ...
+
+```
+
+1. Go ahead and transform the RoadContainer / RoadPoint as desired
+    - For this analogy, assume that we just modified ContainerA or RP_1's position
+    - This would result in the RoadPoints no longer being lined up at the edges, to be resolved below. RP_1 and RP_A, which should be "connected" and thus exactly overlapping, are now in different places.
+1. Delete the *other* edge RoadPoint(s) on the other connected containers meant to connect to this container
+    - In this scenario, this means deleting RP_A on ContainerB.
+1. Select "Refresh Roads" from the Roads menu with the RoadManager selected (or, run once for each of the RoadContainers in question). This will automatically break the virtual connection between the containers 
+1. In Add Mode, re-connect the containers (which will result in a new RoadPoint being added).
+   - Select RP_B, which the deleted RoadPoint used to be connected to
+   - Click while hovering over RP_1 in ContainerA
+   - This will add a new RoadPoint inside Container B, at the position of, and with connections to, RP_1 of ContainerA.

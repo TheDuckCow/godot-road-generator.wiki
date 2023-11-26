@@ -1,16 +1,8 @@
 You will be spending most of your time most likely using RoadPoints, either from code or in the UI.
 
-## Edit RoadPoints in the UI
+## Usage
 
 There are two main ways to update RoadPoints:
-
-### 3D view widgets
-
-A subset of the most convinient controls for a RoadPoint are available directly in the 3D view, via widgets.
-
-**Lane count slider**
-
-The blue dot at the edge of the road can be slid in and out from the RoadPoint to change the number of lanes for that RoadPoint. 
 
 
 ### Inspector pannel
@@ -26,7 +18,61 @@ All controls of a RoadPoint are available in the inspector panel. It is currentl
 - **Yellow ||**: This is not a button, just a visual indiecator separating the controls affecting the "reverse" (left side) controls from the "forward" (right side).
 
 
-**Script Variables section**
+### 3D view widgets
+
+A subset of the most convinient controls for a RoadPoint are available directly in the 3D view, via widgets.
+
+**Lane count slider**
+
+The blue dot at the edge of the road can be slid in and out from the RoadPoint to change the number of lanes for that RoadPoint. 
+
+**Magnitude in/out**
+
+The orange/red dot in the direct the road is going/coming from represent the bezier curve handler magnitudes. Pulling this handle further away from the center of the RoadPoint will result in a larger, smoother curve coming out of this RoadPoint.
+
+
+## Edit RoadPoints from code
+
+As long as you add a RoadPoint to a child a RoadContainer, you are free to do and change what you like out of the provided export variables. Most common operations will include:
+
+```gdscript
+
+# Add a RoadPoint
+var new_rp = RoadPoint.new()
+
+# Be sure to add as a child to a RoadContaineralready in your scene.
+# You can fetch all RoadContainers via RoadManager's `get_containers()` function.
+var container: RoadContainer
+container.add_child(new_rp)
+
+# Set the number of lanes: 1 reverse, 2 forward
+new_rp.traffic_dir = [RoadPoint.LaneDir.REVERSE, RoadPoint.LaneDir.FORWARD, RoadPoint.LaneDir.FORWARD]
+
+# Most importantly, you need to connect this roadpoint to some existing ones.
+# Here, we're just getting the reference of some random existing point
+var target_point: RoadPoint = container.get_children()[0]
+
+# Connect them to each other, specifying which "side" of the RoadPoints should be connected.
+# By connecting one RP's "next" to the following's "prior", you ensure that the flow/direction of RoadPoints is always in the same direction. Technically this shoudln't matter, but some edges can arise when pointing RP's in opposite directions.
+var this_direction = RoadPoint.PointInit.NEXT
+var target_direction = RoadPoint.PointInit.PRIOR
+new_rp.connect_roadpoint(this_direction, target_point, target_direction)
+
+# You can also do this in a low-level way, though is less recommended as it may get in the way of plugin internals:
+
+target_point.next_pt_init = target_point.get_path_to(new_rp)
+new_rp.prior_pt_init = new_rp.get_path_to(target_point)
+
+# To disconnect a RoadPoint, you only need to specify which direction on this node you'd like to disconnect and the target's direction to disconnect. You need to specify the target's direction as technically the same RoadPoint could be both the PRIO and NEXT endpoint, if making a tight circle.
+
+new_rp.disconnect_roadpoint(this_direction, target_direction)
+
+```
+
+### Public functions
+
+
+## Settings
 
 These are all export nodes directly from the RoadPoint script.
 
@@ -43,32 +89,3 @@ These are all export nodes directly from the RoadPoint script.
 - **next_pt_init** (NodePath): 
 - **prior_mag** (float): Value is passed into the internal bezier curve "in" handle, aligned to the RoadPoint orientation. Making this value larger will make the the RoadSegment ease more into this RoadPoint from the prior RoadPoint.
 - **next_mag** (float): Value is passed into the internal bezier curve "out" handle, aligned to the RoadPoint orientation. Making this value larger will make the the RoadSegment ease more into this RoadPoint from the next RoadPoint.
-
-
-
-## Edit RoadPoints from code
-
-As long as you add a RoadPoint to a child of the `points` node referenced by the RoadNetwork, you are free to do and change what you like out of the provided export variables. Most common operations will include:
-
-```gdscript
-
-# Add a RoadPoint
-var new_rp = RoadPoint.new()
-
-# Be sure to add as a child of the RoadNetwork's points Spatial already in your scene.
-var points = network.get_node("points")
-points.add_child(new_rp)
-
-# Set the number of lanes: 1 reverse, 2 forward
-new_rp.traffic_dir = [RoadPoint.LaneDir.REVERSE, RoadPoint.LaneDir.FORWARD, RoadPoint.LaneDir.FORWARD]
-
-# Most importantly, you need to connect this roadpoint to some existing ones.
-# Here, we're just getting the reference of some random existing point
-var existing_point = points.get_children()[0]
-
-# Connect them to each other, best practice is to "connect in both directions":
-existing_point.next_pt_init = existing_point.get_path_to(new_rp)
-new_rp.prior_pt_init = new_rp.get_path_to(existing_point)
-
-```
-

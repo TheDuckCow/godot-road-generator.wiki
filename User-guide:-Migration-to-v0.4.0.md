@@ -1,5 +1,9 @@
 This page provides an overview of what to expect when migrating from v0.3.4 to v0.4.0 of the plugin.
 
+# Example project migration
+
+*Video to be uploaded*
+
 # Migration steps
 
 1. Download the latest version of the plugin from the [releases page](https://github.com/TheDuckCow/godot-road-generator/releases/).

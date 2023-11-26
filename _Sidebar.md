@@ -1,1 +1,14 @@
-Currently this addon only supports Godot 3.x, but the v1.0 of this addon will be migrated to Godot 4.0. See [here for details](https://github.com/TheDuckCow/godot-road-generator/issues/82).
+**Current support:** Godot 3.5+
+Godot 4 planned for v1.0 of this addon ([details](https://github.com/TheDuckCow/godot-road-generator/issues/82))
+
+### Wiki pages
+
+- [Home](https://github.com/TheDuckCow/godot-road-generator/wiki)
+- User guides:
+    - [A getting started tutorial](https://github.com/TheDuckCow/godot-road-generator/wiki/A-getting-started-tutorial)
+    - [Migration to v0.4.0](https://github.com/TheDuckCow/godot-road-generator/wiki/User-guide:-Migration-to-v0.4.0)
+- [Classes](https://github.com/TheDuckCow/godot-road-generator/wiki/Addon-Classes)
+    - [RoadManager](https://github.com/TheDuckCow/godot-road-generator/wiki/Class:-RoadManager)
+    - [RoadContainer](https://github.com/TheDuckCow/godot-road-generator/wiki/Class:-RoadContainer)
+    - [RoadPoint](https://github.com/TheDuckCow/godot-road-generator/wiki/Class:-RoadPoint)
+    - [RoadLane](https://github.com/TheDuckCow/godot-road-generator/wiki/Class:-RoadLane)

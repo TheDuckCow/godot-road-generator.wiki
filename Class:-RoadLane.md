@@ -1,6 +1,6 @@
 <img width="874" alt="visualize_ai_lanes" src="https://github.com/TheDuckCow/godot-road-generator/assets/2958461/b44c7031-5580-45e4-82a4-3565d3c7eaa7">
 
-The RoadLane class is a thin layer on top of the native 3D curve. If you want to have AI traffic or vehicles that follow the lanes of your roads, then you will want to make use of RoadLanes.
+RoadLanes are light extension of the 3D Path node, giving them a directionality and references to sibling lanes. These may be used for AI lane-following or navigation logic.
 
 ## Using the RoadLane class
 
@@ -8,7 +8,7 @@ The RoadLane class is a thin layer on top of the native 3D curve. If you want to
 
 RoadLanes are not created by default, but easily turned on.
 
-1. Select your RoadNetwork object
+1. Select your RoadContainer object
 1. Enable "Generate Ai Lane"
 1. Optionally: Toggle on "Draw Lanes in Editor" or "Draw Lanes In game", which are both useful debug tools
 
@@ -18,7 +18,7 @@ There are cases where you might want to manually add a RoadLane. You can add it 
 
 <img width="740" alt="add RoadLane" src="https://github.com/TheDuckCow/godot-road-generator/assets/2958461/a4bc937a-d23b-4428-83dc-9b6752551e0e">
 
-Once in your scene, much like at the RoadNetwork level, you can choose to enable the debug options to view in the editor or game. This will then start drawing the sawtooth visual which indicates which way the lane is going.
+Once in your scene, much like at the RoadContainer level, you can choose to enable the debug options to view in the editor or game. This will then start drawing the sawtooth visual which indicates which way the lane is going.
 
 <img width="639" alt="Screen Shot 2023-07-07 at 11 31 00 PM" src="https://github.com/TheDuckCow/godot-road-generator/assets/2958461/dba2e58f-4f40-417e-8271-3a89cd4319cd">
 
