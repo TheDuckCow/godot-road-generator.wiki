@@ -1,8 +1,8 @@
 This page provides an overview of what to expect when migrating from v0.3.4 to v0.4.0 of the plugin.
 
-# Example project migration
+# Example project migration (video)
 
-*Video to be uploaded*
+[![thumb-design](https://img.youtube.com/vi/z3gCwTc665Q/0.jpg)](https://youtu.be/z3gCwTc665Q)
 
 # Migration steps
 
