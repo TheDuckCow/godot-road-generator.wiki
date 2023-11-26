@@ -2,7 +2,7 @@ Use this page to quickly get started with using the Godot Road Generator adodn.
 
 ## Video demonstration
 
-
+Coming soon.
 
 ## Step 1: Download and add to project
 
