@@ -56,9 +56,11 @@ The newly renamed "RoadContainer" is intended to be analogous to one "road". Tha
 
 The old visible layout:
 
-![image](https://github.com/TheDuckCow/godot-road-generator/assets/2958461/b4d065d9-f334-41ce-ad87-e1bb1b652556)
+![old nodes](https://github.com/TheDuckCow/godot-road-generator/assets/2958461/dcb4bf4c-46f0-404c-b7e6-f6ad692533de)
 
 
 New icons and example hierarchy (as seen in editor, RoadSegments not visible)
 
-![image](https://github.com/TheDuckCow/godot-road-generator/assets/2958461/9354770f-d1c0-41e5-9318-ca9acfe18297)
+![new nodes](https://github.com/TheDuckCow/godot-road-generator/assets/2958461/06379d0d-2d7a-4c53-a5ba-96034dfbc486)
+
+
