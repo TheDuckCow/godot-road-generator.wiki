@@ -27,17 +27,16 @@ This node is responsible of keeping track of all the roads in the scene, and for
 
 ## Step 4: Add a RoadContainer
 
-Before you can start creating roads, you need a "RoadContainer." You can do this in a few ways
-Using the toolbar:
+Before you can start creating roads, you need a "RoadContainer." You can do this in a few ways:
 
-- Using add mode
-    1. Make sure the RoadManager is selected, so the Roads toolbar is visible
+- Using "add mode"
+    1. Make sure the RoadManager is selected, so the Roads toolbar is visible atop the 3D viewport
     1. Enter the "Add Mode" by clicking the green + icon (similar to when working with built in 3d Paths)
-    1. Now click anywhere in the scene, a RoadContaier will be automatically place in the same spot as the manager.
+    1. Now click anywhere in the scene, a RoadContainer will be automatically place in the same spot as the manager.
 - Using the 3d viewport toolbar's Roads dropdown: Add RoadContainer
 - Using the general built-in Add Node button, and searching for RoadContainer. If creating the road manually this way, just be sure it is placed as a child of the RoadManager, and not the child of another RoadContainer or any other Road-node
 
-Be aware that a RoadContainer is a spatial, so you can rotate or translate the entire RoadContainer as one chunk. You are no recommended to scale RoadContainers or their children. Use the "RoadWidth" property if you want to change the physical size of Roads.
+Be aware that a RoadContainer is a spatial, so you can rotate or translate the entire RoadContainer as one chunk. You are not recommended to scale RoadContainers or their children. Use the "Road Width" on individual RoadPoints if you want to change the physical size of Roads.
 
 ## Step 5: Add your first RoadPoints
 
@@ -45,7 +44,7 @@ This is most easily done by using Add Mode mentioned in the step above. Make sur
 
 Be aware that whilst in Add Mode, the placement of new RoadPoints takes precedent over 3D transform gizmos. If you want to adjust the position of any RoadPoint after placement, go back to Select mode (blue cursor).
 
-Instead of using add mode, you can use the preset "2x2 road" from the Road dropdown menu in the 3D toolbar, or with one of the "Edge" roadpoints selected, use the Inspector panel to "+ Prior/Next RoadPoint".
+Instead of using add mode, you can use the preset "2x2 road" from the Road dropdown menu in the 3D toolbar, or with one of the "Edge" RoadPoints selected, use the Inspector panel to "+ Prior/Next RoadPoint".
 
 You should now have the following setup (note: you could also have the RoadManager as the scene root if you wanted):
 
@@ -60,11 +59,11 @@ You should now have the following setup (note: you could also have the RoadManag
 
 ## Step 6: Change the number of lanes
 
-After selecting one of the RoadPoints, use the panel in the Inspector to change the number of lanes by pressing "+" or "-" on one side of the road or the other. If you go back to Select mode, you can also adjust the number of lanes using the blue gimzo in the 3D viewport.
+After selecting one of the RoadPoints, use the panel in the Inspector to change the number of lanes by pressing "+" or "-" on one side of the road or the other. Hold shift to affect all RoadPoints in the container instead of just this one. If you go back to Select mode, you can also adjust the number of lanes using the blue gimzo in the 3D viewport. Again, hold shift to affect the entire RoadContainer at once.
 
 All RoadPoint settings on a single RoadPoint are specific to itself, and will be interpolated between two RoadPoints. This includes properties like road width and shoulder size. See the RoadPoint documentation for more information.
 
-In the future, we will have bulk tools making it easier to change the lane counts of multiple (or all) RoadPoints at once, but for now you have to modify them one by one.
+If you want to bring changes like shoulder and lane width from one RoadPoint to another, press the Copy Settings button when the source RoadPoint is selected. Then, either selected another RoadPoint and press Apply Settings, or hold shift and Apply Settings to the entire RoadContainer to force all RoadPoints to have the same configuration.
 
 
 ## Step 7: Create a closed loop
