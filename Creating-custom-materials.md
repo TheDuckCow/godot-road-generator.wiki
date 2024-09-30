@@ -43,6 +43,8 @@ Potential future improvements:
     - If using a custom shader, just make sure this texture is used to drive lane markings based on the UV1 layouts created by the RoadSegments.
     - For PBR realism, consider layering an asphalt detail texture with the above road marking textures.
 
+## Final result
+
 In the case of the "inked" road example above, you might come up with a final texture like this one below - noting that in this case, since this was for use in a racetrack, the "double yellow lines" were intentionally not created. Compared to the original manual drawing that produced this texture, the main post-processing work was to (mostly) straighten out some lines and ensure the very top and bottoms of the lane lines were seamless and lined up.
 
 ![inkline_road_example](https://github.com/user-attachments/assets/c0f05657-4a9c-4ccb-9693-a0beb86fe42b)
