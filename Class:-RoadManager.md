@@ -1,9 +1,13 @@
 The parent most container of all Road nodes in the scene, managing settings and providing utilities and settings that apply across all of its children RoadContainers.
 
+<img width="1069" alt="roadmanager editor" src="https://github.com/user-attachments/assets/7e0a722b-acb3-4245-8ffc-7b91d4dbc236">
+
 
 ## Usage
 
-This should be use as the parent of all RoadContainers in the scene. RoadContainers do not need to be direct children, or direct siblings of each other, but they should all have one RoadManager parent. This is to ensure there are defined values for the settings below, which are intended to be scene-wide.
+This should be use as the parent of all RoadContainers in the scene. RoadContainers do not need to be *direct* children, or direct siblings of each other, but they should all have one RoadManager parent. This is to ensure there are defined values for the settings below, which are intended to be scene-wide.
+
+All RoadLaneAgents should also be children of a RoadManager in order for auto lane assignments to work properly.
 
 In the future, RoadManagers will have additional functionality too, such as calculating routes and paths across the entire network of roads.
 
