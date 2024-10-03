@@ -32,7 +32,7 @@ The blue dot gizmos slide in and out from the RoadPoint to change the number of 
 
 **Magnitude in/out**
 
-The orange/red dot in the direct the road is going/coming from represent the bezier curve handler magnitudes. Pulling this handle further away from the center of the RoadPoint will result in a larger, smoother curve coming out of this RoadPoint.
+The orange/red dot in the direction the road is going/coming from represents the bezier curve handler magnitudes. Pulling this handle further away from the center of the RoadPoint will result in a larger, smoother curve coming out of this RoadPoint.
 
 
 ## Edit RoadPoints from code
