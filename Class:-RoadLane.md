@@ -1,6 +1,10 @@
-<img width="874" alt="visualize_ai_lanes" src="https://github.com/TheDuckCow/godot-road-generator/assets/2958461/b44c7031-5580-45e4-82a4-3565d3c7eaa7">
-
 RoadLanes are light extension of the 3D Path node, giving them a directionality and references to sibling lanes. These may be used for AI lane-following or navigation logic.
+
+<img width="1185" alt="roadlane editor" src="https://github.com/user-attachments/assets/e398ee55-308b-46df-970a-db8c6917f4a9">
+
+The above is to illustrate a manually defined RoadLane, typically these are auto generated and not directly visible in the editor:
+
+<img width="874" alt="visualize_ai_lanes" src="https://github.com/TheDuckCow/godot-road-generator/assets/2958461/b44c7031-5580-45e4-82a4-3565d3c7eaa7">
 
 ## Using the RoadLane class
 
@@ -34,7 +38,7 @@ Once in your scene, much like at the RoadContainer level, you can choose to enab
 - **draw_in_editor** (bool): Visualize sawtooth in the editor. Warning: may cause slow rendering.
 - **lane_prior_tag** (string): If this RoadLane is a child of a RoadSegment with a reference to a prior RoadPoint, use this tag name to attempt to auto-connect this RoadLane to the corresponding same-named tag of the prior RoadSegment
 - **lane_next_tag** (string): If this RoadLane is a child of a RoadSegment with a reference to a prior RoadPoint, use this tag name to attempt to auto-connect this RoadLane to the corresponding same-named tag of the prior RoadSegment
-
+- **auto_free_vehicles** (bool): Auto queue-free any vehicles registered to this lane it exits the scene.
 
 ### Auto connecting lanes using tags
 
