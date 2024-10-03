@@ -1,30 +1,34 @@
 You will be spending most of your time most likely using RoadPoints, either from code or in the UI.
 
+<img width="1182" alt="roadpoint editor" src="https://github.com/user-attachments/assets/c1e31c9a-d6f7-4b80-94a9-531961644b8d">
+
 ## Usage
 
 There are two main ways to update RoadPoints:
 
 
-### Inspector pannel
+### A) Inspector pannel
 
 All controls of a RoadPoint are available in the inspector panel. It is currently split into two sections.
 
 **Edit RoadPoint section**
 
-- **Select [Next/Prior] RoadPoint**: On press, will update your editor selection to be the next or previous RoadPoint
-- **+ [Next/Prior] RoadPoint**: If the [last/first] RoadPoint is selected, then this button is displayed instead as a quick way to add another RoadPoint with the same settings.
-- **+ icon**: Add another lane to this side of the road.
-- **- icon**: Remove another lane from this side of the road.
-- **Yellow ||**: This is not a button, just a visual indiecator separating the controls affecting the "reverse" (left side) controls from the "forward" (right side).
+- **Select [Next/Prior] RoadPoint**: On press, will update your editor selection to be the next or previous RoadPoint. Hold shift jump to the last RoadPoint in this direction.
+- **+ [Next/Prior] RoadPoint**: If the [last/first] RoadPoint is selected, then this button is displayed instead as a quick way to add another RoadPoint with the same settings. Hold shift to jump to the first RoadPoint in this direction.
+- **+ icon**: Add another lane to this side of the road. Hold shift to affect all RoadPoints in this RoadContainer.
+- **- icon**: Remove another lane from this side of the road. Hold shift to affect all RoadPoints in this RoadContainer.
+- **Yellow ||**: This is not a button, just a visual indicator separating the controls affecting the "reverse" (left side) controls from the "forward" (right side).
+- **Copy/Apply Setting(s):** This will copy all attributes of the initially selected RoadPoint, such as lane count and shoulder widths, and then lets you apply that to another RoadPoint once selected. Similar to the other bulk tools, holding shift means Apply will make the changes for all RoadPoints on this container. This is a fast way to assign the same lane counts and directions for the entire RoadContainer (or another RoadContainer).
 
+If you hold shift, the buttons above will turn into "bulk operations". Adding/removing a lane will apply to all RoadPoints in the same RoadContainer.
 
-### 3D view widgets
+### B) 3D view widgets
 
-A subset of the most convinient controls for a RoadPoint are available directly in the 3D view, via widgets.
+A subset of the most convenient controls for a RoadPoint are available directly in the 3D view, via widgets.
 
 **Lane count slider**
 
-The blue dot at the edge of the road can be slid in and out from the RoadPoint to change the number of lanes for that RoadPoint. 
+The blue dot gizmos slide in and out from the RoadPoint to change the number of lanes for that RoadPoint. 
 
 **Magnitude in/out**
 
@@ -33,7 +37,7 @@ The orange/red dot in the direct the road is going/coming from represent the bez
 
 ## Edit RoadPoints from code
 
-As long as you add a RoadPoint to a child a RoadContainer, you are free to do and change what you like out of the provided export variables. Most common operations will include:
+As long as you add a RoadPoint to a child a RoadContainer, you are free to do and change what you like out of the provided export variables. Most common operations will include the following (godot 3.5 code below; for a 4.x example, see the [Procedural Demo here](https://github.com/TheDuckCow/godot-road-generator/tree/godot4/demo/procedural_generator))
 
 ```gdscript
 
@@ -85,7 +89,9 @@ These are all export nodes directly from the RoadPoint script.
 - **shoulder_width_l** (float): Define how wide the left ("reverse") shoulder is before the gutter bevel. If too large, will have visible texture stretching.
 - **shoulder_width_r** (float): Define how wide the right ("forward") shoulder is before the gutter bevel. If too large, will have visible texture stretching.
 - **gutter_profile** (2d vector): Define the shape of the tapered edge of the road. Vector represents the position to offset the vertex before extrusion.
-- **prior_pt_init** (NodePath): Defines the next RoadPoint in the chain. If empty, then this is the en
-- **next_pt_init** (NodePath): 
+- **prior_pt_init** (NodePath): Defines the next RoadPoint in the chain. If empty, then this is an open edge.
+- **terminated** (bool): Flag to indicate that this RoadPoint should not be ever considered as an "edge" for this RoadContainer, and thus not open for connecting to.
+- **next_pt_init** (NodePath): Defines the prior RoadPoint in the chain. If empty, then this is an open edge.
 - **prior_mag** (float): Value is passed into the internal bezier curve "in" handle, aligned to the RoadPoint orientation. Making this value larger will make the the RoadSegment ease more into this RoadPoint from the prior RoadPoint.
 - **next_mag** (float): Value is passed into the internal bezier curve "out" handle, aligned to the RoadPoint orientation. Making this value larger will make the the RoadSegment ease more into this RoadPoint from the next RoadPoint.
+- **create_geo** (bool): If disabled, then the child RoadSegment will not generate any meshes or colliders. If the parent RoadContainer has generate road lanes enabled, then these lanes will still be created even if create_geo is off. This allows you to slot in your own custom meshes.
