@@ -1,4 +1,7 @@
-A RoadContainer is analogous to a single "road", containing two or more RoadPoints, and is a child of RoadManager (or, the scene root, if a saved subscene)
+A RoadContainer is analogous to a single "road", containing two or more RoadPoints, and is a child of RoadManager (or, the scene root, if a saved subscene).
+
+<img width="1063" alt="roadcontainer editor" src="https://github.com/user-attachments/assets/bfc4acd9-a882-4395-9109-835422d7be3e">
+
 
 ## Usage
 
@@ -26,14 +29,17 @@ The following are functions that may be useful to call during runtime:
 - **material_resource**: The material to add to the RoadSegment meshes (which are placed between RoadPoints on the fly)
 - **density**: Determines the distance in meters between loopcuts of a RoadSegment mesh. A lower number means a higher poly mesh and smoother curves. See `bake_internal`  described [here](https://docs.godotengine.org/en/stable/classes/class_curve3d.html#property-descriptions).
     - Note: This value is set to -1 by default, indicating it will inherent from the parent RoadManager's set density.
+- **create_geo**: Generate procedural road geometry. If off, it indicates the developer will load in their own custom mesh + collision.
 - **use_lowpoly_preview**: If enabled, will use lower density roads in viewport while a transform is in progress. The full poly mesh will be used as soon as the placement is complete.
+- **create_edge_curves**: Whether to create approximated curves to fit along the forward, reverse, and center of the road. Visible in the editor, useful for adding procedural generation along road edges or center lane.
 - **generate_ai_lanes**: If enabled, RoadLane paths will be added to represent each lane of the roads being constructed for the RoadSegment child(ren) of this RoadPoint. Its primary use is for AI path following of a specific lane, including merges/splits.
 - **ai_lane_group**: Optional field to auto assign generated RoadLanes to a group of this name on runtime. Useful if you need to fetch all available RoadLanes.
+- **auto_free_vehicles**: Pass through to each RoadLane on whether to auto free all registered vehicles on _exit_tree. Useful to let the road generator handle any vehicles on a road segment to be cleaned up but is not a direct child (which would require re-parenting as vehicles travel between segments).
+- **collider_group_name**: Group name to assign to the static bodies created within a RoadSegment.
+- **collider_meta_name**: Meta property name to assign to the static bodies created within a RoadSegment, value will always be true. Useful to assign friction values or other properties picked up from actor raycasts; more efficient that using collider_group_name as there's no need to look up membership within an entire group as the collider object directly has the meta value.
 - **debug**: Enables additional debugging output information.
-- **Draw Lanes Editor**: Automatically display the sawtooth visual for all RoadLanes in the editor. Will do nothing, if `generate_ai_lanes` is not enabled.
-- **Draw Lanes Game**: Automatically display the sawtooth visual for all RoadLanes in the game runtime. Will do nothing, if `generate_ai_lanes` is not enabled.
-- **debug_prior**: Internal debugging tool to snap a curve object to 3D view of selection, may be removed in the future
-- **debug_next**: Internal debugging tool to snap a curve object to 3D view of selection, may be removed in the future
+- **draw_lanes_editor**: Automatically display the sawtooth visual for all RoadLanes in the editor. Will do nothing, if `generate_ai_lanes` is not enabled.
+- **draw_lanes_game**: Automatically display the sawtooth visual for all RoadLanes in the game runtime. Will do nothing, if `generate_ai_lanes` is not enabled.
 
 Export variable arrays: The following **should not be manually edited**. They are for private use only by the plugin, allowing the connection between containers even of scenes saved to different scene files. You can inspect them, however, to see how connections between different RoadContainers are set up.
 
