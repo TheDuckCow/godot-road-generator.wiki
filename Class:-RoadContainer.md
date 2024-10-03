@@ -9,18 +9,22 @@ These nodes should always be children (direct or indirect) of a RoadManager. Thi
 
 Once a RoadContainer is selected, you can add RoadPoints by either going to the Roads menu ("2x2 Road" or "RoadPoint"), or by entering the Add mode of the plugin. You can do this by pressing the green + icon in the 3D viewport panel, similar to that of a 3D Path. You can now click to add more RoadPoints as children of this container.
 
-Be aware that a RoadContainer is a spatial, so you can rotate or translate the entire RoadContainer as one chunk. You are no recommended to scale RoadContainers or their children. Use the "RoadWidth" property if you want to change the physical size of Roads.
+Be aware that a RoadContainer is a spatial, so you can rotate or translate the entire RoadContainer as one chunk. You are not recommended to scale RoadContainers or their children. Use the "RoadWidth" property if you want to change the physical size of Roads.
 
-A RoadContainer also defines the material for all of its children RoadPoints. You can drop in any material resource you like. A template in the project is provided if you want to make custom road textures. Note that a specific texture layout is used in order to accomplish procedural texturing.
+A RoadContainer also defines the material for all of its children RoadPoints. You can drop in any material resource you like. A template in the project is provided if you want to make custom road textures. See [the tutorial here](https://github.com/TheDuckCow/godot-road-generator/wiki/Creating-custom-materials) for more details. Note that a specific texture layout is used in order to accomplish procedural texturing.
 
 ### Public functions
 
-The following are functions that may be useful to call during runtime:
+The following are functions that may be useful to call during runtime. For more functionality, look at the public functions in the RoadContainer class itself. If you are looking to implement your own procedural generation of roads during the game runtime, check out the `demo/procedural_generator/` project and its readme.
 
-**rebuild_segments(clear_existing=false)**: The main function to reconstruct all geometry for this RoadContainer. This should be automatically called when relevant via plugin "dirty" flags, but if `RoadManager.auto_refresh` is off, you may want to call this to rebuild everything to construct the visual and collision meshes.
-
-**update_edges**: Update export variable lengths and counts to account for connection to other RoadContainers. The "Edges" variable is an array of RoadPoints with only one connection, meaning the represent the start or end of a road, and thus are eligible to be the "edge" of this RoadContainer and aligned with the "edge" of another RoadContainer. This is called and maintained automatically by the plugin, but in some cases you may need to forcefully ensure it's updated when dealing with creating connections between different RoadContainers.
-
+- **rebuild_segments(clear_existing=false)**: The main function to reconstruct all geometry for this RoadContainer. This should be automatically called when relevant via plugin "dirty" flags, but if `RoadManager.auto_refresh` is off, you may want to call this to rebuild everything to construct the visual and collision meshes.
+- **update_edges**: Update export variable lengths and counts to account for connection to other RoadContainers. The "Edges" variable is an array of RoadPoints with only one connection, meaning the represent the start or end of a road, and thus are eligible to be the "edge" of this RoadContainer and aligned with the "edge" of another RoadContainer. This is called and maintained automatically by the plugin, but in some cases you may need to forcefully ensure it's updated when dealing with creating connections between different RoadContainers.
+- **get_roadpoints**: Get the list of all RoadPoints inside this container. Set `skip_edge_connected` to true skip any RoadPoints which are at the edge of the container and also connected to another container.
+- **get_segments**: Get the list of all RoadSegments in this container. You could then iterate over all of these RoadSegments to identify all RoadLanes for instance.
+- **snap_to_road_point**: Transforms the first input (RoadPoint)'s parent RoadContainer such that this input RoadPoint becomes perfectly aligned and attached to the target RoadPoint (second input)
+- **get_transform_for_snap_rp**: Utility function to execute the above. Useful if you want to manually move the target's parent yourself. Be sure to "connect" the RoadPoints together if you do so (function of the RoadPoint class).
+- **get_open_edges**: Utility to get the list of all open "edges" in the container, where an edge is one direction of a RoadPoint which is not yet connected to another RoadPoint.
+- **get_connected_edges**: Utility function to find which edges of a container represent being connected to another RoadContainer (which could be another scene).
 
 ## Settings
 
