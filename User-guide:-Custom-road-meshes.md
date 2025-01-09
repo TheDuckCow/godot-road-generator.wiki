@@ -20,12 +20,13 @@ For the purpose of this tutorial, we are assuming you have a section of road in 
 1. Right click that container, and save to a scene.
     - Notice how the RoadPoints of this RoadContainer are now more grayed out and cannot be directly selected.
     - For all intents and purposes, the macro road manager now treats your saved subscene as a static block, like a puzzle piece.
-1. Open the new scene and save it out to GLTF. In godot 3.5, this is: Project > Tools > Export GLTF
+1. Open the new scene and save it out to gLTF. In godot 3.5, this is: Project > Tools > Export gLTF
     - Godot automatically will re-import this model after you export this, trying to treat it as a part of your project files. We suggest you export it into a new temp folder within your project, then manually move it outside your godot project after.
-1. Now open this GLTF file in any 3D modeler, and edit away!
+    - **NOTE:** There is a bug in godot 4 to get the gLTF to export with the road geometry, read more here: https://github.com/TheDuckCow/godot-road-generator/issues/207
+1. Now open this gLTF file in any 3D modeler, and edit away!
     - For the purpose of this tutorial, we'll showcase using Blender
     - Even if you completely throw away the original geometry provided by the Road Generator, you still can use it as a reference for the positions of the RoadPoints which are exported as empties. 
-1. Once ready, export the minimal part of your new mesh out to a new GLTF (suggested), this time into the godot project structure in a final persistent location.
+1. Once ready, export the minimal part of your new mesh out to a new gLTF (suggested), this time into the godot project structure in a final persistent location.
 1. Back in Godot, load up your saved RoadContainer scene. Select that root container node, and uncheck the box for "Create geo"
     - This is how we'll tell the addon to skip the mesh creation stage, while keeping all the other connection-related tooling.
 1. Drag in your new gltf export, making sure the transforms are cleared out.
