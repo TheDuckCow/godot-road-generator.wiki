@@ -35,3 +35,9 @@ For the purpose of this tutorial, we are assuming you have a section of road in 
 # Going further
 
 This above example worths the same for any RoadContainer, including those that have more than just two edge RoadPoints. That means this is a great way to create custom geometry for your intersections, something the plugin is not highly capable of doing just yet.
+
+# Tips
+
+If you are mocking up an intersection which requires some "internal" RoadPoints, be sure to mark them as "terminated" so they are not considered edges from the standpoint of the RoadContainer. If you don't do this, it would be possible to snap and connect other roads to the one lane edge below closest to the viewport camera:
+
+<img width="937" alt="sample-terminated" src="https://github.com/user-attachments/assets/e24c961a-e134-4b57-a8c7-f301687029cc" />
