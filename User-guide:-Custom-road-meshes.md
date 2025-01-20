@@ -56,6 +56,7 @@ For the purpose of this tutorial, we are assuming you have a section of road in 
     - In the case of our 4way intersection, I decided to connect the inner most lanes as left turns, and the outter most lanes to right turns since that is most common. Once you set it up for one cardinal direction, you can use the transform dialog to create the other four orientations, result in 8 total custom placed RoadLanes (but sharing the same 2 curves between them all). If you turn off "Display RoadLanes in Editor" on the source scene, we can easily see just the ones we've added:
     - <img width="800" alt="adding_road_lanes" src="https://github.com/user-attachments/assets/6088ccfa-6e10-4856-b779-932d83620689" />
 1. Return to your source full scene, and you should find your custom model in place ready to go. Or, if you were creating this scene from scratch, you're now able to drop it into another scene and move it around until is snaps to other open RoadPoint's. Either way, this is now a reusable scene!
+    - <img width="629" alt="final_demo" src="https://github.com/user-attachments/assets/0684f031-19de-4d9f-9092-b751df97522f" />
 
 # Going further
 
