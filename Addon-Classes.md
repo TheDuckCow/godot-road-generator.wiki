@@ -1,10 +1,11 @@
 This page is meant to give you a high level understanding of the components of the Road Generator addon, and how they work together. These primary components include:
 
-- RoadManager (Spatial)
-- RoadContainer (Spatial)
-- RoadPoint (Spatial)
+- RoadManager (Node3D)
+- RoadContainer (Node3D)
+- RoadPoint (Node3D)
 - RoadSegment (Geometry, hidden)
-- RoadLane (Curve, for AI)
+- RoadLane (Curve, for AI/steering)
+- RoadLaneAgent (Node, for AI/steering)
 
 ## [RoadManager](https://github.com/TheDuckCow/godot-road-generator/wiki/Class:-RoadManager)
 
@@ -29,3 +30,9 @@ This node is not actually exposed to users, and should be treated as an internal
 RoadLanes are light extension of the 3D Path node, giving them a directionality and references to sibling lanes. These may be used for AI lane-following or navigation logic.
 
 RoadLane's are not created by default, and are not required (be aware of a current issue where they may not generated to stick to very curvy roads, see: https://github.com/TheDuckCow/godot-road-generator/issues/46).
+
+## [RoadLaneAgent](https://github.com/TheDuckCow/godot-road-generator/wiki/Class:-RoadLaneAgent)
+
+RoadLaneAgents are helper classes for vehicles navigating along RoadLanes created by this addon.
+
+Typically added as a child to a RigidBody3D, CharacterBody3D, or other Node3D as a utility to help guide steering along RoadLanes.
