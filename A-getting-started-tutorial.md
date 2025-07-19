@@ -6,9 +6,9 @@ https://www.youtube.com/watch?v=aIRRMrj7ahI&feature=youtu.be
 
 ## Step 1: Download and add to project
 
-Download the latest release (dev may be unstable, main should match the latest release). Then, copy the `addons/road-generator` folder into your project. If you have any other addons installed, then your current addons folder will already exist.
+Search for "Road Generator" in Godot's asset library, and install all files.
 
-The plugin is also available on in the Godot Asset Library, though updates take a little longer to reach there.
+Alternatively, download the latest release (dev may be unstable, main should match the latest Godot 4.x release). Then, copy the `addons/road-generator` folder into your project. If you have any other addons installed, then your current addons folder will already exist.
 
 ## Step 2: Enable the plugin
 
