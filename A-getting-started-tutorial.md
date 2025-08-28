@@ -59,7 +59,7 @@ You should now have the following setup (note: you could also have the RoadManag
 
 ## Step 6: Change the number of lanes
 
-After selecting one of the RoadPoints, use the panel in the Inspector to change the number of lanes by pressing "+" or "-" on one side of the road or the other. Hold shift to affect all RoadPoints in the container instead of just this one. If you go back to Select mode, you can also adjust the number of lanes using the blue gimzo in the 3D viewport. Again, hold shift to affect the entire RoadContainer at once.
+After selecting one of the RoadPoints, use the panel in the Inspector to change the number of lanes by pressing "+" or "-" on one side of the road or the other. Hold shift to affect all RoadPoints in the container instead of just this one. If you go back to Select mode, you can also adjust the number of lanes using the blue gizmo in the 3D viewport. Again, hold shift to affect the entire RoadContainer at once.
 
 All RoadPoint settings on a single RoadPoint are specific to itself, and will be interpolated between two RoadPoints. This includes properties like road width and shoulder size. See the RoadPoint documentation for more information.
 
