@@ -2,32 +2,33 @@ This page provides an overview of how to hand model custom road pieces to use in
 
 # Context
 
-While the easiest way to create roads is by using the procedurally generated segments this addon provides, sometimes you need to have more custom meshes or need more control. 
+While the roads created by this addon are suitable for a wide range of scenarios, and will soon support procedural intersections as well ([reference](https://github.com/TheDuckCow/godot-road-generator/issues/121)), sometimes you need to author or customize the meshes for more control.
 
-However, it is still nice to get all the other benefits the Road Generator provides, namely AI path following lanes and connection/snapping tools. This tutorial shows a way to get the best of both, and how to start with the procedurally generated geometry in order to save a little time.
+However, you also might want to benefit from the other road generator features such as AI path lanes, roadside decoration curves, and connection/snapping tools. This tutorial shows a way to get the best of both worlds, even starting with the adodn's procedurally generated geometry in order to save a little time while making your own meshes.
 
-For the purpose of this tutorial, we are assuming you have a section of road in your game you want to convert into a custom section. If you instead wanted to start with a pre-made custom step, you can skip to a further along step. In this case, let's use the case example of adding a bridge piece to your game. We will visualize creating a custom 2x2 intersection, but the concepts apply to any roadcontainer with 1 or more "open edges".
+For the purpose of this tutorial, you can start with a pre-existing road layout or start a fresh scene. We will visualize creating a custom 2x2 intersection, but the concepts apply to any RoadContainer with 1 or more "open edges".
 
 # Tutorial steps
 
 1. Create your road network, with these best practices in mind (or start with step 3, if you just want to create an intersection)
-    - Use a RoadManager root node, which contains children
-    - Use RoadContainers to group logical sections together, typically one container = 1 stretch of road between two intersections.
-    - When using containers, though it doesn't impact performance, it's worth trying to make the original of the RoadContainer be near the actual RoadPoints it contains (it's more annoying to move this later).
-    - Once https://github.com/TheDuckCow/godot-road-generator/issues/147 is done, you can also nest multiple containers together to give more hierarchy and structure.
+    - Add a RoadManager parent node for your roads
+    - Add RoadContainers as children to group logical sections together
+    - Plan or identify which set of RoadPoints you want to use for custom mesh creation, and put them into their own RoadContainer
     - Use the connection tool (+ mode) to bridge the gap between two RoadContainers to ensure the entire network gets closed up.
-1. Identify one RoadContainer to convert into hand-modeled
-1. Right click that container, and save to a scene (or create a new scene with RoadContainer as the root)
-    - Notice how the RoadPoints of this RoadContainer are now more grayed out and cannot be directly selected.
+1. Identify one RoadContainer you want convert into a hand-modeled mesh
+1. Optional: If you want to make this a reusable component, then right click that container, and save to a scene to a new file
+    - Notice how the RoadPoints of this RoadContainer in the original scene are now more grayed out and cannot be directly selected.
     - For all intents and purposes, the parent road manager now treats your saved subscene as a static block, like a puzzle piece.
-    - You might want to change the root node name to something descriptive if you haven't already, but be aware that changing node names in your source scene may break the connections between other road elements.
+    - Double click and enter the saved subscene - you might want to change the root node name to something descriptive if you haven't already, but be aware that changing node names in your source scene may break the connections between other road elements.
     - For our 2x2 intersection, we start with a fresh scene which looks like this - we have overlapping geometry, but we'll fix that later
     - <img width="800" alt="src_scene" src="https://github.com/user-attachments/assets/60587dad-2a56-4c17-be36-1f9992306fbb" />
 
-1. Open the new scene and save it out to a gLTF file. In godot 3.5, this is: Project > Tools > Export gLTF
-    - Godot automatically will re-import this model after you export this, trying to treat it as a part of your project files. We suggest you export it into a new temp folder within your project, then manually move it outside your godot project after.
-    - <img width="551" alt="export_gltf" src="https://github.com/user-attachments/assets/97848d1d-e162-4d87-9e75-4eda406cf356" />
-    - **NOTE:** There is a bug in godot 4 to get the gLTF to export with the road geometry, read more here: https://github.com/TheDuckCow/godot-road-generator/issues/207
+1. Select the RoadContainer node, and then press the Export to gLTF button in the Inspector panel or from the Roads menu
+    - <img width="411" height="237" alt="export-gltf-button" src="https://github.com/user-attachments/assets/6ca7e1c1-cc79-42a8-a7b5-18d49e40827b" />
+    - This will prompt you to save it somewhere. You likely want to save the path into a folder in your project to make it easy for future editing
+    - You likely will want to tick the box tfor "instance after export", which will automatically import the gLTF as a child of the RoadContainer. This way, when you overwrite the gLTF with update geometry, you'll see the results immediately in godot.
+    - <img width="438" height="172" alt="instance-after-export" src="https://github.com/user-attachments/assets/e9bd302f-da45-4b38-a7c9-c8d7299e8cd1" />
+
 1. Now open this gLTF file in any 3D modeler, and edit away!
     - For the purpose of this tutorial, we'll showcase using Blender
     - Even if you completely throw away the original geometry provided by the Road Generator, you still can use it as a reference for the positions of the RoadPoints which are exported as empties. 
@@ -46,8 +47,10 @@ For the purpose of this tutorial, we are assuming you have a section of road in 
     - Suggested settings to change from the defaults for blender: 
     - <img width="233" alt="gltf_settings" src="https://github.com/user-attachments/assets/2c68c305-219b-44b7-9b59-90366bd73b38" />
 1. Back in Godot, load up your saved RoadContainer scene. Select that root container node, and uncheck the box for "Create geo"
+    - This step is already done for you if you used the "Instance after Export" button in the prior steps
     - This is how we'll tell the addon to skip the mesh creation stage, while keeping all the other connection-related tooling.
 1. Drag in your new gltf export, making sure the transforms are cleared out.
+    - This step is already done for you if you used the "Instance after Export" button in the prior steps
     - If you exported materials as placeholders as suggested, you'll need to go in and reconnect the original material that is currently referenced on your parent RoadContainer object
     - <img width="800" alt="import-and-override" src="https://github.com/user-attachments/assets/5c9cbea9-e99a-4df2-b5c1-6919f73840df" />
     - You probably also want to create a trimesh static body based on the imported geometry. The built in colliders are typically set up by the Road Generator, but this was disabled when we unticked "create geo" before. Be sure this gets saved into your editing scene, as it might get lost if you leave it as a child of the glb referenced child scene.
