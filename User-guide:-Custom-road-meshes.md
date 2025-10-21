@@ -26,7 +26,7 @@ For the purpose of this tutorial, you can start with a pre-existing road layout 
 1. Select the RoadContainer node, and then press the Export to gLTF button in the Inspector panel or from the Roads menu
     - <img width="411" height="237" alt="export-gltf-button" src="https://github.com/user-attachments/assets/6ca7e1c1-cc79-42a8-a7b5-18d49e40827b" />
     - This will prompt you to save it somewhere. You likely want to save the path into a folder in your project to make it easy for future editing
-    - You likely will want to tick the box tfor "instance after export", which will automatically import the gLTF as a child of the RoadContainer. This way, when you overwrite the gLTF with update geometry, you'll see the results immediately in godot.
+    - You likely will want to tick the box for "instance after export", which will automatically import the gLTF as a child of the RoadContainer. This way, when you overwrite the gLTF with update geometry, you'll see the results immediately in godot.
     - <img width="438" height="172" alt="instance-after-export" src="https://github.com/user-attachments/assets/e9bd302f-da45-4b38-a7c9-c8d7299e8cd1" />
 
 1. Now open this gLTF file in any 3D modeler, and edit away!
