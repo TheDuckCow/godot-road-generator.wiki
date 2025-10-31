@@ -11,6 +11,7 @@ Learn how to use the integration with Terrain3D. Expanded video tutorial planned
 4. Configure your settings on the connector node, such as how much falloff you want or how much margin to the side of the nodes you'd like
 5. If you want to create roads which tunnel into the terrain (such as after creating holes) or have bridges which don't bring the geometry up to the road itself, then disable the `flatten_terrain` tickbox on all RoadPoints which surround the segments of roads which should not influence the terrain.
    - Making a bridge? Be sure to assign an underside geo value of greater than 0 for the same RoadPoint nodes for which you disable flatten geo
+6. Did you have roads setup before configuring the connector? Flatten all of your terrain in one go by selecting the RoadManager, going to the 3D toolbar's Roads menu, and then hitting refresh
 
 
 View more of a live demo here:
@@ -18,8 +19,7 @@ https://bsky.app/profile/wheelstealgame.com/post/3lv4uwjdh722m
 
 Example outcome using these guides, and node setup:
 
-<img width="1022" height="357" alt="connected-setup" src="https://github.com/user-attachments/assets/37de1de1-54ac-444e-889f-4baefd18d64f" />
-
+<img width="1022" height="351" alt="connected-setup" src="https://github.com/user-attachments/assets/b2cb12e7-8379-467e-bb3a-486801f2fe36" />
 
 ## Known limitations
 
