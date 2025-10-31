@@ -12,12 +12,13 @@ Learn how to use the integration with Terrain3D. Expanded video tutorial planned
 5. If you want to create roads which tunnel into the terrain (such as after creating holes) or have bridges which don't bring the geometry up to the road itself, then disable the `flatten_terrain` tickbox on all RoadPoints which surround the segments of roads which should not influence the terrain.
    - Making a bridge? Be sure to assign an underside geo value of greater than 0 for the same RoadPoint nodes for which you disable flatten geo
 
+
 View more of a live demo here:
 https://bsky.app/profile/wheelstealgame.com/post/3lv4uwjdh722m
 
-Example outcome using these guides:
+Example outcome using these guides, and node setup:
 
-<img width="1280" height="600" alt="image" src="https://github.com/user-attachments/assets/3ceefabe-f2b9-4178-bade-c473c9d9216b" />
+<img width="1022" height="357" alt="connected-setup" src="https://github.com/user-attachments/assets/37de1de1-54ac-444e-889f-4baefd18d64f" />
 
 
 ## Known limitations
