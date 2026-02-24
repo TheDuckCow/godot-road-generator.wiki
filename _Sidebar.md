@@ -3,6 +3,7 @@
 - [Home](https://github.com/TheDuckCow/godot-road-generator/wiki)
 - User guides:
     - [A getting started tutorial](https://github.com/TheDuckCow/godot-road-generator/wiki/A-getting-started-tutorial)
+    - [Creating procedural intersections](https://github.com/TheDuckCow/godot-road-generator/wiki/Creating-procedural-intersections)
     - [Using prefab intersections](https://github.com/TheDuckCow/godot-road-generator/wiki/Using-prefab-intersections)
     - [Creating custom road meshes](https://github.com/TheDuckCow/godot-road-generator/wiki/User-guide:-Custom-road-meshes)
     - [Creating custom materials](https://github.com/TheDuckCow/godot-road-generator/wiki/Creating-custom-materials)
