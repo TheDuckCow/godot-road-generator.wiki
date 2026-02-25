@@ -47,7 +47,7 @@ Note: the https://github.com/TheDuckCow/godot-road-generator/issues/278#issuecom
 
 - If you delete a RoadPoint or disable decoration curves, your added decorations will be lost
 - If you plan to add a center divider lane decoration, such as a barrier between traffic going opposite ways, bear in mind the "alignment" option you have on RoadPoints
-  - <img width="881" height="678" alt="alignment-decoration-impact" src="https://github.com/user-attachments/assets/a295181e-f90c-4bc7-b775-f29a3ebf5116" />
+  - <img width="660" height="508" alt="alignment-decoration-impact" src="https://github.com/user-attachments/assets/a295181e-f90c-4bc7-b775-f29a3ebf5116" />
 - Decoration curves are currently just an approximation of the edges of roads, and may not follow exactly if there is harsh kinking or overlapping prior/next_mag values on adjacent RoadPoints. Less those curves as needed
   - Note: the https://github.com/TheDuckCow/godot-road-generator/issues/278#issuecomment-3454130428 feature work will be improving this
 
