@@ -31,20 +31,18 @@ Before you can start creating roads, you need a "RoadContainer." You can do this
 
 - Using "add mode"
     1. Make sure the RoadManager is selected, so the Roads toolbar is visible atop the 3D viewport
-    1. Enter the "Add Mode" by clicking the green + icon (similar to when working with built in 3d Paths)
-    1. Now click anywhere in the scene, a RoadContainer will be automatically place in the same spot as the manager.
+    1. Enter the "Add Mode" by clicking the green + icon (similar to when working with built in 3d Paths), or by holding the "alt" key
+    1. Now click anywhere in the scene, a RoadContainer will be automatically place in the same spot as the manager along with an initial RoadPoint
 - Using the 3d viewport toolbar's Roads dropdown: Add RoadContainer
 - Using the general built-in Add Node button, and searching for RoadContainer. If creating the road manually this way, just be sure it is placed as a child of the RoadManager, and not the child of another RoadContainer or any other Road-node
 
-Be aware that a RoadContainer is a spatial, so you can rotate or translate the entire RoadContainer as one chunk. You are not recommended to scale RoadContainers or their children. Use the "Road Width" on individual RoadPoints if you want to change the physical size of Roads.
+Be aware that a RoadContainer is a `Node3D`, so you can rotate or translate the entire RoadContainer as one chunk, as well as show and hide it and its children. You are not recommended to scale RoadContainers or their children, but they are fine to rotate. Use the "Road Width" on individual RoadPoints if you want to change the physical size of Roads.
 
 ## Step 5: Add your first RoadPoints
 
 This is most easily done by using Add Mode mentioned in the step above. Make sure the RoadContainer created is selected, and then start clicking anywhere in your scene to start placing RoadPoints. Go onto the next step once you've added two RoadPoints.
 
 Be aware that whilst in Add Mode, the placement of new RoadPoints takes precedent over 3D transform gizmos. If you want to adjust the position of any RoadPoint after placement, go back to Select mode (blue cursor).
-
-Instead of using add mode, you can use the preset "2x2 road" from the Road dropdown menu in the 3D toolbar, or with one of the "Edge" RoadPoints selected, use the Inspector panel to "+ Prior/Next RoadPoint".
 
 You should now have the following setup (note: you could also have the RoadManager as the scene root if you wanted):
 
