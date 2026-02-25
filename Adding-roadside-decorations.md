@@ -4,7 +4,7 @@ In pretty much all games, you rarely have "naked" roads. You typically want to a
 
 <img width="1363" height="518" alt="Godot screenshot showing how to enable edge curves" src="https://github.com/user-attachments/assets/5db464b7-129e-4981-ba28-913afd7f93b2" />
 
-The first step is to enable "edge curves" on a RoadContainer. 
+The first step is to enable "edge curves" on a RoadContainer. These are off by default to save on performance for people who don't need it, similar to AI RoadLane paths.
 
 1. Select a RoadContainer you want to add decorations to
 2. Tick the box
