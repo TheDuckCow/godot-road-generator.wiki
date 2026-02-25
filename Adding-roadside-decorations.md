@@ -25,7 +25,7 @@ This is a great option for adding sidewalks, continuous barricades, as well as (
 2. Change it to Path follow mode
 3. Then pick the reference path to be the parent - be careful to pick the actual parent and not one of the adjacent curves
 4. Set the mode to "local"
-5. 
+5. Then adjust the shape of the polygon, likely dipping the lowest y values to be the same or more than the -y gutter values found on RoadPoints so they aren't floating.
 6. Adjust other settings as desired, such as defining the material
 
 The nice thing is once you set this up, it's actually a generic resource since the path to the parent curve is relative. You could save this branch as its own scene, and then instance onto all other RoadPoint curves to have one shared resource
