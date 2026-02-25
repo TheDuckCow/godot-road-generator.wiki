@@ -21,14 +21,21 @@ The sky is the limit here once you've enabled curves. Any method of procedural p
 
 This is a great option for adding sidewalks, continuous barricades, as well as (optionally invisible) walls.
 
-1. Add a CSGPolygon node as a child of one of the curves
+1. Add a `CSGPolygon3D` node as a child of one of the edge curves
 2. Change it to Path follow mode
 3. Then pick the reference path to be the parent - be careful to pick the actual parent and not one of the adjacent curves
 4. Set the mode to "local"
-5. Then adjust the shape of the polygon, likely dipping the lowest y values to be the same or more than the -y gutter values found on RoadPoints so they aren't floating.
-6. Adjust other settings as desired, such as defining the material
+5. Then adjust the shape of the polygon, likely dipping the lowest y values to be the same or more than the -y gutter values found on RoadPoints so they aren't floating. This is how one example looks used in the Museum scene:
+    - <img width="189" height="192" alt="CSG Polygon 3D Polygon shape " src="https://github.com/user-attachments/assets/38d9813e-b2c7-4590-894a-7a572255ef8a" />
 
-The nice thing is once you set this up, it's actually a generic resource since the path to the parent curve is relative. You could save this branch as its own scene, and then instance onto all other RoadPoint curves to have one shared resource
+6. Adjust other settings as desired, such as defining the material.
+7. Decide whether to enable collisions or not - it's a setting on the CSG node itself, which will then be created at runtime
+
+In the end, you may end up with a configuration looking like this:
+
+<img width="386" height="492" alt="CSG node settings" src="https://github.com/user-attachments/assets/81030747-0707-4d98-8605-2b04c1a0079e" />
+
+The nice thing is once you set this up, it's actually a generic resource since the path to the parent curve is relative (even though in the Ui it *looks* like it's hard coded to reference the name of the parent node). You could save this branch as its own scene, and then instance onto all other RoadPoint curves to have one shared resource.
 
 ## Instances along curve and custom placements
 
