@@ -15,7 +15,8 @@ Learn how to use the integration with Terrain3D. Expanded video tutorial planned
 
 
 View more of a live demo here:
-https://bsky.app/profile/wheelstealgame.com/post/3lv4uwjdh722m
+- Automatic setup from menu: https://bsky.app/profile/theduckcow.com/post/3mdwo4bzcr22w
+- Example editor use: https://bsky.app/profile/wheelstealgame.com/post/3lv4uwjdh722m
 
 Example outcome using these guides, and node setup:
 
