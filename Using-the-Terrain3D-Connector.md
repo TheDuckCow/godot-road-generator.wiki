@@ -24,6 +24,7 @@ Example outcome using these guides, and node setup:
 ## Known limitations
 
 - The biggest one: **there is no undo/redo for modifications done to the terrain itself!** While you can do/undo road node changes themselves, flattened terrain is not. Be mindful of when you save your scene and use source control to help track changes in the meantime.
-- As a consequence to the above, you may want to disable auto refresh on the connector node when inserting new RoadContainer intersections, since you have to move them and snap them into place. You can force a refresh of all terrai by using the Refresh Roads button from the Roads menu in the 3d view when any Road Generator node is selected
+- As a consequence to the above, you may want to disable auto refresh on the connector node when inserting new RoadContainer intersections, since you have to move them and snap them into place. You can force a refresh of all terrain by using the Refresh Roads button from the Roads menu in the 3d view when any Road Generator node is selected
 - Sometimes the edges and falloff created by the terrain integration isn't fully smooth, consider using the smoothing brush on terrain 3d after performing flattening to improve how it looks after
 - Roads with lateral twisting or high enough height level changes between sibling roadpoints may not perfectly snap the terrain underneath, try reducing the extreme angles or turn off flatten geo for these roadpoints to edit manually further once in a final position
+  - Under the settings section, you can also try turning on the Raytracing mode (or Both) to ensure at least the terrain directly underneath the road is flush up to the road. This raytraced mode does not work with procedural intersections however.
