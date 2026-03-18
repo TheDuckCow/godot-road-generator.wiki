@@ -6,8 +6,8 @@ Learn how to use the integration with Terrain3D. Expanded video tutorial planned
 2. Add the following nodes to your 3D scene, searching for them in the Add Node menu:
    - `Terrain3D`
    - `RoadManager`
-   - `RoadTerrain3DConnector`
-3. Update the export vars of the connector node to point to the corresponding nodes
+   - `RoadTerrain3DConnector` (you can add this from the Roads menu if you have the RoadManager selected)
+3. Update the export vars of the connector node to point to the corresponding nodes (this is done automatically if you used the Roads menu above)
 4. Configure your settings on the connector node, such as how much falloff you want or how much margin to the side of the nodes you'd like
 5. If you want to create roads which tunnel into the terrain (such as after creating holes) or have bridges which don't bring the geometry up to the road itself, then disable the `flatten_terrain` tickbox on all RoadPoints which surround the segments of roads which should not influence the terrain.
    - Making a bridge? Be sure to assign an underside geo value of greater than 0 for the same RoadPoint nodes for which you disable flatten geo
