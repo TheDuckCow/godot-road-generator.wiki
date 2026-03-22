@@ -4,7 +4,7 @@ This page covers how to use and modify procedural intersections, first released 
 
 Unlike RoadPoints and RoadContainers, the RoadIntersection node is not typically manually added to scenes. While you can, it is easiest to simply use the editor tools to _convert_ a RoadPoint into an intersection on the fly.
 
-![procedural-intersection](https://github.com/user-attachments/assets/e65b7dbf-2417-4e74-bd98-210de7b7ad2c)
+![intersection_alt](https://github.com/user-attachments/assets/e18d8d19-1baa-42ff-857a-7f798702d369)
 
 1. Add your initial RoadPoints, connecting them through on either side through the space of the interesection
 1. Then, select the RoadContainer to start adding new disconnected RoadPoints
