@@ -23,3 +23,11 @@ https://bsky.app/profile/theduckcow.com/post/3mctmicrtbk24
 - There is some texture stretching and clipping depending on how your intersection is setup, but future variations of intersections will be added in the future
 - While nothing enforced RoadIntersections to be perfectly flat, it will generally be better for your roads
 - The Terrain3D integration does support flattening procedural intersections, but will only flatten to the level of the lowest y-position RoadPoint (again, if your intersection is already perfectly level between the RoadPoints and the control RoadIntersection point itself, you'll be fine)
+
+## Cross-container intersections
+
+At the moment, only RoadPoints can be at the "edge" of a RoadContainer, which means RoadIntersections cannot connect to RoadPoints in other containers. As a workaround, you need to create a RoadPoint which acts as the interface between the two containers like normal, and then connect the newly added RoadPoint in the target container to the intersection. See the following video as a demo:
+
+https://github.com/user-attachments/assets/043359d3-81d6-4fa0-8210-f00906ce2303
+
+This behavior may be improved in the future, per [this task](https://github.com/TheDuckCow/godot-road-generator/issues/365).
