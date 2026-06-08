@@ -23,7 +23,7 @@ Alternatively, download the latest release (dev may be unstable, main should mat
 1. Search for "RoadManager"
 1. Add the node into your scene, in any spot
 
-This node is responsible of keeping track of all the roads in the scene, and for propagating down settings such as mesh density. See RoadManager documentation for more details
+This node is responsible of keeping track of all the roads in the scene, and for propagating down settings such as mesh density. See [RoadManager documentation](https://github.com/TheDuckCow/godot-road-generator/wiki/Class:-RoadManager) for more details
 
 ## Step 4: Add a RoadContainer
 
