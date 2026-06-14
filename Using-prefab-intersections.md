@@ -4,6 +4,7 @@ Use this page to quickly understand how to use the intersection prefabs provided
 
 https://github.com/user-attachments/assets/1c9eb2f6-e338-45b4-906f-7d71564206e8
 
+*Note, this video is outdated - more intersection types such as roundabouts now exist as of v0.9.1*
 
 # Starting with an intersection
 
