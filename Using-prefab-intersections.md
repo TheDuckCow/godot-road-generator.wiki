@@ -2,7 +2,8 @@ Use this page to quickly understand how to use the intersection prefabs provided
 
 # Video demonstration
 
-Coming soon.
+https://github.com/user-attachments/assets/1c9eb2f6-e338-45b4-906f-7d71564206e8
+
 
 # Starting with an intersection
 
