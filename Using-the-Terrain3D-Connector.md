@@ -22,6 +22,17 @@ Example outcome using these guides, and node setup:
 
 <img width="1022" height="351" alt="connected-setup" src="https://github.com/user-attachments/assets/b2cb12e7-8379-467e-bb3a-486801f2fe36" />
 
+
+## Tips to increase performance
+
+The terrain3d integration is a fairly straightforward but brute force integration, in that whenever you make a change, it has to iterate over all points of the heightmap of terrain3d to calculate placement and falloff. It's smart enough to only modify the chunks/terrain near the bounding box of the relevant change, but if you press refresh-all on a RoadContainer or the RoadManager, it'll have to refresh every chunk that is near the bounding box of each individual road segment. In many cases, it's helpful to roughly place roads, enable the auto refresh on the terrain (do minor terrain cleanup/smoothing), and then turn it off so that next time you can freely adjust roads without any slowdown.
+
+<img width="507" height="406" alt="Image" src="https://github.com/user-attachments/assets/bc615da7-a1d9-4ade-9237-56329d4b6116" />
+
+To get the benefit of placing RoadPoints with terrain collisions, set the Terrain3D (even if just temporarily) to use full editor collisions, otherwise placing new RoadPoints will use the height of the prior point or RoadContainer location:
+
+<img width="255" height="213" alt="terrain-collisions" src="https://github.com/user-attachments/assets/6b68da80-b22c-4449-892a-dcab99d5aa2c" />
+
 ## Known limitations
 
 - The biggest one: **there is no undo/redo for modifications done to the terrain itself!** While you can do/undo road node changes themselves, flattened terrain is not. Be mindful of when you save your scene and use source control to help track changes in the meantime.
@@ -29,5 +40,4 @@ Example outcome using these guides, and node setup:
 - Sometimes the edges and falloff created by the terrain integration isn't fully smooth, consider using the smoothing brush on terrain 3d after performing flattening to improve how it looks after
 - Roads with lateral twisting or high enough height level changes between sibling roadpoints may not perfectly snap the terrain underneath, try reducing the extreme angles or turn off flatten geo for these roadpoints to edit manually further once in a final position
   - Under the settings section, you can also try turning on the Raytracing mode (or Both) to ensure at least the terrain directly underneath the road is flush up to the road. This raytraced mode does not work with procedural intersections however.
-- To get the benefit of placing RoadPoints, set the Terrain3D (even if just temporarily) to use full editor collisions, otherwise placing new RoadPoints will use the height of the prior point or RoadContainer location
-  - <img width="255" height="213" alt="terrain-collisions" src="https://github.com/user-attachments/assets/6b68da80-b22c-4449-892a-dcab99d5aa2c" />
+
