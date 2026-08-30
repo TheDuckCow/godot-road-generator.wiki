@@ -2,9 +2,9 @@ Use this page to quickly understand how to use the intersection prefabs provided
 
 # Video demonstration
 
-https://github.com/user-attachments/assets/1c9eb2f6-e338-45b4-906f-7d71564206e8
+General demo
 
-*Note, this video is outdated - more intersection types such as roundabouts now exist as of v0.9.1*
+https://github.com/user-attachments/assets/3fd8333a-759d-4216-b9cd-c8ca6f97127d
 
 # Starting with an intersection
 
@@ -15,10 +15,29 @@ https://github.com/user-attachments/assets/1c9eb2f6-e338-45b4-906f-7d71564206e8
 
 # Starting with an existing road
 
+https://github.com/user-attachments/assets/1c9eb2f6-e338-45b4-906f-7d71564206e8
+
 1. Select any existing road node (RoadContainer, RoadPoint, RoadManager) and then go into the Roads menu in the 3d View
 2. Go into the preset and pick the one you want to place
 3. With this container added to the scene, drag it around until the side of the intersection you want to connect to your existing road overlaps or is close to the given RoadPoint - you should see a blue line appear
 4. Release, and it should snap into place
+
+# Extending new roads from a prefab
+
+<img width="986" height="510" alt="extending" src="https://github.com/user-attachments/assets/93b1e132-599a-411c-b2c2-fc93696b9246" />
+
+1. Add another RoadContainer if needed
+2. Add at least one RoadPoint to that container, basically wherever you want to new segment to reach out to
+3. With this new RoadPoint selected, hover over the existing prefab's closest edge, to preview a connection, click to confirm
+
+
+# Bridge two prefabs
+
+<img width="986" height="510" alt="bridging" src="https://github.com/user-attachments/assets/6e38343c-87fa-449f-8db1-8e28d7e5565a" />
+
+1. Have two prefabs already placed in your scene, rotated as necessary
+2. Select one of them, and ensure Add/Connect mode is enabled
+3. Hover over a point of another prefab to connect that point to the prior prefab. Because you can't select individual points on a saved-scene RoadContainer, it will just pick the closest open edge.
 
 # Moving or deleting intersections
 
