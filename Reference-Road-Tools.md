@@ -6,8 +6,8 @@ This compilation is used for reference while thinking about UX in the Godot Road
 
 High level index:
 
-- UX interactions
-- Tools referenced
+- [UX interactions](#ux-interactions)
+- [Tools referenced](#tools-referenced)
 
 
 # UX interactions
@@ -54,4 +54,3 @@ e.g. twisting/tilting, changing road lane counts, road width.
   - Steam game with a track editor, first published 2018 - kudos on the Overwhelmingly Positive! 
 - [EasyRoads3D](https://assetstore.unity.com/packages/package/469), [youtube channel](https://www.youtube.com/@unityterraintools)
   - Unity plugin with both paid ($45 in 2026 in USD) and free versions plus a few paid asset extensions
-- 
