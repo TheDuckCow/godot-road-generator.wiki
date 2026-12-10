@@ -2,6 +2,7 @@
 
 - [Home](https://github.com/TheDuckCow/godot-road-generator/wiki)
 - [AI Disclosure](https://github.com/TheDuckCow/godot-road-generator/wiki/AI-Disclosure)
+- [High level architecture](https://github.com/TheDuckCow/godot-road-generator/wiki/Addon-Architecture)
 - User guides:
     - [A getting started tutorial](https://github.com/TheDuckCow/godot-road-generator/wiki/A-getting-started-tutorial)
     - [Creating procedural intersections](https://github.com/TheDuckCow/godot-road-generator/wiki/Creating-procedural-intersections)
