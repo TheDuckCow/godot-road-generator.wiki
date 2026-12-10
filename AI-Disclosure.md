@@ -1,6 +1,6 @@
 # AI Disclosure
 
-The No-AI policy went into effect on Nov 21, 2026 to clarify no AI generative contributions would be accepted. At that time, no merged code from external contributors had disclosed use of AI in their pull requests explicitly. Likewise, no assets (textures, models, documentation, etc) were gerneated or modified by AI in any way.
+The No-AI policy went into effect on Nov 21, 2026 to clarify no AI generative contributions would be accepted - meaning no AI assets, AI code, or AI written communication. At that time, no merged code from external contributors had disclosed use of AI in their pull requests explicitly. Likewise, no assets (textures, models, documentation, etc) were generated or modified by AI in any way.
 
 However, to be sure, we the owners proactively reached out to all users who made non trivial contributions to see what, if any, AI was used without our knowledge. As a result of this effort, we became aware of some AI-assisted code that was merged in.
 
